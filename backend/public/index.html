@@ -1,0 +1,847 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin TKA SD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js"></script>
+<style>
+:root{--font:'Red Hat Display',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+--ink:#1B1A18;--ink2:#3B3834;--sub:#7A756E;--line:#ECE7E1;--bg:#F5F3F0;
+--pri:#F7861D;--prid:#E3740E;--prit:#FFF3E6;--prib:#FFD9B5;
+--ind:#4B3FD6;--indt:#ECE9FC;--pink:#E5339A;--pinkt:#FDE8F3;--blue:#2F7CF6;--bluet:#E4F0FF;--green:#16A670;--greent:#E2F6EE;--red:#D9473B;--redt:#FCE9E7;--gold:#B7720A;--goldt:#FFF1D9;
+--shadow:0 1px 2px rgba(40,25,10,.04),0 8px 24px rgba(40,25,10,.05)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{min-height:100%}
+body{margin:0;padding:22px;font:15px/1.5 var(--font);color:var(--ink);background:linear-gradient(135deg,#F9F5F0 0%,#FBE7D4 52%,#FFD3B0 100%) fixed}
+.app{display:grid;grid-template-columns:auto minmax(0,1fr);background:var(--bg);border-radius:26px;box-shadow:0 24px 70px rgba(150,80,20,.14),0 2px 6px rgba(0,0,0,.04);min-height:calc(100vh - 44px)}
+.ic{display:block}.ico{display:inline-flex;width:20px;height:20px;flex:none;align-items:center;justify-content:center}
+
+/* ---- menu kiri ---- */
+.rail{width:236px;padding:20px 14px;display:flex;flex-direction:column;gap:6px;transition:width .2s;position:sticky;top:22px;align-self:start;height:calc(100vh - 44px)}
+.rail.col{width:78px}
+.logo{display:flex;align-items:center;gap:10px;padding:2px 8px 18px;font-weight:800;font-size:16px;white-space:nowrap}
+.rail.col .logo b{display:none}.rail.col .logo{justify-content:center;padding-left:0;padding-right:0}
+.side{display:flex;flex-direction:column;gap:6px}
+.side a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;color:var(--sub);font-weight:600;text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap}
+.side a:hover{background:rgba(255,255,255,.75);color:var(--ink)}
+.side a.on{background:#fff;border-color:var(--line);color:var(--ink);box-shadow:0 2px 8px rgba(40,25,10,.05)}
+.side a.on .ico{color:var(--pri)}
+.chev{margin-left:auto;display:inline-flex;transition:transform .15s}.navgrp>a.on .chev{transform:rotate(90deg)}
+.navgrp{position:relative}
+.sub{display:none;padding:4px 0 4px 18px}
+.rail:not(.col) .sub.open{display:block}
+.sub a{padding:8px 12px;font-size:14px;font-weight:500;gap:10px}
+.sub a::before{content:"";width:6px;height:6px;border-radius:50%;background:#D8D2CA;flex:none}
+.sub a.on{background:var(--prit);color:var(--pri);border-color:transparent;box-shadow:none}.sub a.on::before{background:var(--pri)}
+.rail.col .lb,.rail.col .chev{display:none}.rail.col .side a{justify-content:center;padding:11px 0}
+.rail.col .navgrp:hover .sub{display:block;position:absolute;left:calc(100% + 8px);top:0;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);min-width:210px;padding:8px;z-index:30}
+.collapse{margin-top:auto;align-self:flex-start;border:0;background:transparent;color:var(--sub);padding:10px 12px;box-shadow:none}
+.collapse:hover{background:rgba(255,255,255,.75);color:var(--ink)}.rail.col .collapse{align-self:center}
+
+/* ---- kepala halaman ---- */
+.main-col{min-width:0;display:flex;flex-direction:column}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding:24px 28px 8px}
+.head h1{margin:0;font-size:27px;line-height:1.2;font-weight:800;letter-spacing:-.015em}
+.head p{margin:4px 0 0;color:var(--sub);font-size:14px}
+.head-r{display:flex;align-items:center;gap:12px}
+.keybox{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:3px 14px;margin:0;color:var(--sub);box-shadow:var(--shadow)}
+.keybox input[type=password]{border:0;box-shadow:none;padding:8px 0;width:150px;background:transparent;font-weight:500;border-radius:0}
+.keybox input[type=password]:focus{box-shadow:none}
+#msg:not(:empty){font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+
+/* ---- isi ---- */
+.content{padding:14px 28px 30px}
+main{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;align-items:start}
+main.single{grid-template-columns:minmax(0,1fr)}
+.card{background:#fff;border:1px solid rgba(0,0,0,.03);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+label{display:block;font-weight:700;font-size:13px;color:var(--ink2);margin:16px 0 6px}
+textarea,input[type=text],input[type=number],input[type=password],select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;font:inherit;color:var(--ink);background:#fff}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px rgba(247,134,29,.15)}
+textarea{min-height:84px;resize:vertical}
+select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237A756E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+input[type=checkbox]{accent-color:var(--pri);width:auto}
+input[type=file]{font:inherit;font-size:13px;color:var(--sub)}
+input[type=file]::file-selector-button{font:inherit;font-size:13px;font-weight:700;color:var(--pri);background:var(--prit);border:1px solid var(--prib);border-radius:10px;padding:6px 12px;margin-right:10px;cursor:pointer}
+input[type=file]::file-selector-button:hover{background:#FFE8D0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{display:flex;gap:8px;align-items:center}.opt b{width:28px;height:28px;border-radius:50%;background:var(--prit);color:var(--pri);display:grid;place-items:center;flex:none;font-size:13px}
+.stmt{margin-bottom:10px}
+.chk{display:inline-flex;gap:6px;align-items:center;margin:4px 16px 0 0;font-weight:500}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.hint{color:var(--sub);font-size:13px}
+.chkline{display:flex;gap:8px;align-items:center;margin-top:16px;font-weight:700}
+
+button{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer;transition:background .12s,box-shadow .12s}
+button:hover{background:#FAF6F1}
+button.pri{background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 4px 12px rgba(247,134,29,.28)}button.pri:hover{background:var(--prid)}
+button.del{background:var(--redt);border-color:transparent;color:var(--red)}button.del:hover{background:#F9DCD8}
+.tools button,button.small{padding:5px 10px;font-size:13px;border-radius:10px;font-weight:600}
+.tools button{background:var(--bg);border-color:transparent}.tools button:hover{background:var(--prit);color:var(--pri)}
+
+.item{padding:10px 12px;border-radius:12px;cursor:pointer;border:1px solid transparent}.item:hover{background:#FAF6F1}
+.item.on{background:var(--prit);border-color:var(--prib)}.item small{color:var(--sub)}
+.tag{display:inline-block;font-size:11px;background:var(--indt);color:var(--ind);border-radius:999px;padding:1px 9px;margin-left:6px;font-weight:700}
+.tag.warn{background:var(--redt);color:var(--red)}.tag.gold{background:var(--goldt);color:var(--gold)}
+.grp{margin:16px 0 6px;font-weight:800;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--sub);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.grp .small{text-transform:none;letter-spacing:0}
+.seg{display:flex;gap:3px;margin:2px 4px 8px}.seg i{flex:1;height:4px;border-radius:2px;background:#EBE6E0}.seg i.f{background:var(--c,var(--pri))}
+.prev{background:#FBF9F6;border:1px dashed #E3DCD3;border-radius:12px;padding:10px 12px;margin-top:8px;min-height:42px}
+.thumb{max-width:100%;max-height:180px;border-radius:12px;margin-top:8px}
+.indrow{display:flex;gap:8px;margin-bottom:8px;align-items:center}.indrow input{flex:1}
+
+.block{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:#FCFAF7}
+.bhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}.bhead span{display:flex;gap:4px}
+.addrow button{background:#fff}
+.step{border:1px dashed #E3DCD3;border-radius:14px;padding:12px;margin:10px 0;background:#fff}
+.player{background:var(--prit);border:1px solid var(--prib);border-radius:14px;padding:12px;margin-top:12px}
+.lot{max-width:320px}.vid{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
+.banner{background:var(--goldt);color:var(--gold);border-radius:12px;padding:11px 14px;margin-bottom:12px;font-weight:700}
+.soon{text-align:center;padding:52px 20px;color:var(--sub)}.soon h3{color:var(--ink);margin:6px 0;font-size:20px}
+.tile{width:68px;height:68px;border-radius:20px;background:var(--t);color:var(--c);display:grid;place-items:center;margin:0 auto 14px}
+
+/* --- editor latihan terpandu --- */
+.exed{background:#FCFAF7;border:1px solid var(--line);border-radius:14px;padding:14px}
+.lst{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cell{position:relative;display:inline-flex;align-items:center;gap:4px;padding:6px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.cin{padding:6px 8px!important;border-radius:8px!important;width:auto;font-size:14px}select.cin{padding-right:24px!important}
+.cbar{position:absolute;top:-11px;right:-4px;display:none;gap:2px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:0 3px;z-index:3;line-height:1.3}
+.cell:hover>.cbar,.cell:focus-within>.cbar{display:flex}
+.cbar i{font-style:normal;cursor:pointer;padding:0 4px;font-weight:800;color:var(--sub)}.cbar i:hover{color:var(--pri)}
+.cblank{cursor:pointer;border-color:var(--prib);background:var(--prit)}.cblank.on{border-color:var(--pri);box-shadow:0 0 0 3px rgba(247,134,29,.18)}
+.cblank .bx{min-width:34px;text-align:center;font-weight:800;color:var(--pri);padding:4px 6px}
+.cfrac{flex-direction:column;align-items:stretch;gap:4px;padding:8px}.cmixed{align-items:center;gap:8px;padding:8px}
+.cfrac2{display:flex;flex-direction:column;gap:4px;align-items:stretch}
+.fp{display:flex;flex-direction:column;align-items:center;gap:4px}.fline{height:2px;background:var(--ink);border-radius:1px;align-self:stretch}
+.pal{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.addsel{font-size:12px!important;padding:3px 24px 3px 8px!important;width:auto;color:var(--pri);font-weight:700}.pal .small{padding:2px 8px;font-size:12px}
+.bcfg{background:var(--prit);border:1px solid var(--prib);border-radius:14px;padding:12px 14px;margin-top:12px}.bcfg label{margin-top:10px}
+.expv{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:22px;min-height:64px}
+.x-n{font-weight:700}.x-o{color:var(--sub);font-weight:700;margin:0 4px}.x-t{color:var(--sub);font-size:16px}
+.x-b{display:inline-block;min-width:44px;height:44px;border:2px dashed var(--pri);border-radius:10px;background:var(--prit);vertical-align:middle}
+.x-f{display:inline-flex;flex-direction:column;align-items:center;gap:3px;margin:0 3px}.x-f>span{display:inline-flex;align-items:center;gap:4px}
+.x-f>.x-l{display:block;height:2px;background:var(--ink);align-self:stretch;padding:0}
+.x-m{display:inline-flex;align-items:center;gap:6px}
+/* --- editor tryout --- */
+.pickbox{border:1px solid var(--line);border-radius:14px;padding:6px 10px;max-height:340px;overflow:auto;background:#FCFAF7}
+.pickrow{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:10px;margin:0;font-weight:500;cursor:pointer}.pickrow:hover{background:#fff}
+.pickrow input{margin-top:5px}.selrow{display:flex;gap:8px;align-items:center;padding:7px 4px;border-top:1px solid var(--line)}.selrow:first-child{border-top:0}.selrow .tx{flex:1;min-width:0}
+.sessrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--line)}.sessrow .who{flex:1;min-width:160px;font-weight:700}
+.note{background:var(--goldt);color:var(--gold);border-radius:12px;padding:10px 12px;margin-top:10px;font-weight:600;font-size:13px}
+@media(max-width:900px){
+ body{padding:0}.app{grid-template-columns:1fr;border-radius:0;min-height:100vh}
+ .rail,.rail.col{width:auto;height:auto;position:static;flex-direction:row;align-items:center;overflow-x:auto;padding:10px 12px;gap:4px}
+ .logo{padding:0 8px 0 0}.logo b{display:none}.side{flex-direction:row;gap:4px}.navgrp{display:flex;align-items:center;gap:4px}
+ .rail:not(.col) .sub.open{display:flex;padding:0}.collapse{display:none}
+ .head{padding:16px}.content{padding:10px 14px 24px}main{grid-template-columns:1fr}.two,.opts{grid-template-columns:1fr}
+}
+</style></head><body>
+<div class="app">
+<aside class="rail" id="rail">
+ <div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 16V1.5A14.5 14.5 0 0 1 30.5 16z" fill="#F7861D"/><path d="M16 16h14.5A14.5 14.5 0 0 1 16 30.5z" fill="#FF9D3F"/><path d="M16 16v14.5A14.5 14.5 0 0 1 1.5 16z" fill="#F26B0F"/><path d="M16 16H1.5A14.5 14.5 0 0 1 16 1.5z" fill="#FFB067"/><path d="M16 1v30M1 16h30" stroke="#F5F3F0" stroke-width="2.4"/></svg><b>Admin TKA SD</b></div>
+ <nav class="side">
+  <a data-p="materi" href="#" title="Materi" onclick="show('materi');return false"><span class="ico" data-ic="book"></span><span class="lb">Materi</span></a>
+  <a data-p="terpandu" href="#" title="Latihan Terpandu" onclick="show('terpandu');return false"><span class="ico" data-ic="steps"></span><span class="lb">Latihan Terpandu</span></a>
+  <a data-p="isian" href="#" title="Soal Isian" onclick="show('isian');return false"><span class="ico" data-ic="pencil"></span><span class="lb">Soal Isian</span></a>
+  <div class="navgrp">
+   <a data-p="soal" data-g="tka" href="#" title="Soal Latihan TKA" onclick="show('soal');return false"><span class="ico" data-ic="clipboard"></span><span class="lb">Soal Latihan TKA</span><span class="chev" data-ic="chev" data-s="16"></span></a>
+   <div class="sub" id="sub_tka">
+    <a data-s="soal" href="#" onclick="show('soal');return false">Semua Soal</a>
+    <a data-s="set" href="#" onclick="show('set');return false">Set</a>
+    <a data-s="ind" href="#" onclick="show('ind');return false">Indikator Kompetensi</a>
+   </div>
+  </div>
+  <a data-p="tryout" href="#" title="Soal Tryout" onclick="show('tryout');return false"><span class="ico" data-ic="timer"></span><span class="lb">Soal Tryout</span></a>
+ </nav>
+ <button class="collapse" type="button" title="Ciutkan / lebarkan menu" onclick="toggleRail()"><span class="ico" data-ic="panel"></span></button>
+</aside>
+<div class="main-col">
+<header class="head">
+ <div><h1 id="ptitle"></h1><p id="psub"></p></div>
+ <div class="head-r"><span id="msg"></span><label class="keybox"><span class="ico" data-ic="lock" data-s="18"></span><input id="key" type="password" placeholder="Kunci admin"></label></div>
+</header>
+<div class="content">
+
+<!-- ============ TAB SOAL ============ -->
+<main id="tab_soal">
+ <aside class="card"><div class="row" style="margin-top:0"><button class="pri" onclick="newQ()"><span data-ic="plus" data-s="16"></span>Soal baru</button></div><div id="list"></div></aside>
+ <section class="card">
+  <div class="two">
+   <div><label style="margin-top:0">Mata pelajaran</label>
+    <select id="subject"><option value="matematika">Matematika</option><option value="bahasa-indonesia">Bahasa Indonesia</option></select></div>
+   <div><label style="margin-top:0">Set</label><select id="setid"></select></div>
+  </div>
+  <div class="two">
+   <div><label>Nomor soal dalam set</label><input type="number" id="pos" min="1" placeholder="otomatis (soal berikutnya)"></div>
+   <div><label>Jenis soal</label>
+    <select id="type" onchange="setType()">
+     <option value="pg">Pilihan ganda (1 jawaban benar)</option>
+     <option value="pg_kompleks">PG kompleks (lebih dari 1 jawaban benar)</option>
+     <option value="benar_salah">Benar / Salah (3 pernyataan)</option>
+    </select></div>
+  </div>
+  <label>Indikator kompetensi <span class="hint">(kelola daftarnya di tab Indikator)</span></label>
+  <select id="indid"></select>
+  <label>Akses soal</label>
+  <select id="access">
+   <option value="free">Gratis (lengkap dengan pembahasan)</option>
+   <option value="premium">Premium (terkunci untuk pengguna gratis)</option>
+  </select>
+  <p class="hint">Catatan: kalau seluruh set bersifat Premium, semua soalnya otomatis terkunci. Pengaturan ini untuk mengunci soal tertentu di dalam set gratis.</p>
+
+  <label>Teks soal</label>
+  <div class="tools" data-for="text"></div>
+  <textarea id="text"></textarea><div class="prev" id="p_text"></div>
+  <div class="row" style="margin-top:8px"><input type="file" id="f_image" accept="image/*"><button onclick="rm('image')">Hapus gambar</button></div>
+  <div id="img_image"></div>
+
+  <div id="sec_opts">
+   <label>Pilihan jawaban</label>
+   <div class="opts" id="opts"></div>
+   <div id="ans_pg"><label>Jawaban benar</label><select id="answer"><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+   <div id="ans_multi"><label>Jawaban benar (centang semua yang benar, minimal 2)</label><div id="chks"></div></div>
+  </div>
+  <div id="sec_bs"><label>Tiga pernyataan, lalu tentukan benar atau salahnya</label><div id="stmts"></div></div>
+
+  <label>Pembahasan</label>
+  <div class="tools" data-for="explanation"></div>
+  <textarea id="explanation"></textarea><div class="prev" id="p_explanation"></div>
+  <div class="row" style="margin-top:8px"><input type="file" id="f_explanationImage" accept="image/*"><button onclick="rm('explanationImage')">Hapus gambar</button></div>
+  <div id="img_explanationImage"></div>
+
+  <p class="hint">Persamaan: tulis di antara tanda dolar, mis. <code>$\frac{1}{2} + 3^2$</code>. Pakai tombol di atas kolom agar mudah.</p>
+  <div class="row"><button class="pri" onclick="save()">Simpan soal</button><button class="del" onclick="del()"><span data-ic="trash" data-s="16"></span>Hapus soal</button></div>
+ </section>
+</main>
+
+<!-- ============ TAB SET ============ -->
+<main id="tab_set" hidden>
+ <aside class="card"><div class="row" style="margin-top:0"><button class="pri" onclick="newSet()"><span data-ic="plus" data-s="16"></span>Set baru</button></div><div id="setlist"></div></aside>
+ <section class="card">
+  <div class="two">
+   <div><label style="margin-top:0">Mata pelajaran</label>
+    <select id="sv_subject"><option value="matematika">Matematika</option><option value="bahasa-indonesia">Bahasa Indonesia</option></select></div>
+   <div><label style="margin-top:0">Nama set</label><input type="text" id="sv_title" placeholder="mis. Set 1" maxlength="100"></div>
+  </div>
+  <div class="two">
+   <div><label>Jumlah soal yang ditargetkan</label><input type="number" id="sv_target" min="1" max="500" value="30"></div>
+   <div><label>Urutan set</label><input type="number" id="sv_pos" min="1" placeholder="otomatis"></div>
+  </div>
+  <label>Akses set</label>
+  <select id="sv_access">
+   <option value="free">Gratis (semua pengguna)</option>
+   <option value="premium">Premium (seluruh set terkunci untuk pengguna gratis)</option>
+  </select>
+  <label class="chkline"><input type="checkbox" id="sv_pub"> Terbitkan (tampil di aplikasi siswa)</label>
+  <p class="hint">Set yang belum diterbitkan atau belum berisi soal tidak muncul di aplikasi. Terbitkan setelah soalnya lengkap.</p>
+  <div class="row"><button class="pri" onclick="saveSet()">Simpan set</button><button class="del" onclick="delSet()"><span data-ic="trash" data-s="16"></span>Hapus set</button></div>
+ </section>
+</main>
+
+<!-- ============ TAB INDIKATOR ============ -->
+<main id="tab_ind" class="single" hidden>
+ <section class="card"><div id="indbox"></div>
+  <p class="hint">Indikator dipilih lewat daftar saat membuat soal. Mengganti nama indikator langsung berlaku di semua soal yang memakainya dan di laporan siswa. Indikator yang masih dipakai soal tidak bisa dihapus.</p>
+ </section>
+</main>
+
+<!-- ============ MATERI ============ -->
+<main id="tab_materi" hidden>
+ <aside class="card"><div class="row" style="margin-top:0"><button class="pri" onclick="newLesson()"><span data-ic="plus" data-s="16"></span>Materi baru</button></div><div id="lessonlist"></div></aside>
+ <section class="card">
+  <div id="lessonbanner"></div>
+  <div class="two">
+   <div><label style="margin-top:0">Mata pelajaran</label>
+    <select id="ls_subject"><option value="matematika">Matematika</option><option value="bahasa-indonesia">Bahasa Indonesia</option></select></div>
+   <div><label style="margin-top:0">Judul materi</label><input type="text" id="ls_title" maxlength="200" placeholder="mis. Menjumlahkan pecahan berpenyebut berbeda"></div>
+  </div>
+  <div class="two">
+   <div><label>Indikator kompetensi terkait <span class="hint">(opsional)</span></label><select id="ls_ind"></select></div>
+   <div><label>Urutan materi</label><input type="number" id="ls_pos" min="1" placeholder="otomatis"></div>
+  </div>
+  <label class="chkline"><input type="checkbox" id="ls_pub"> Terbitkan (tampil untuk siswa)</label>
+  <label>Isi materi</label>
+  <div id="blockbox"></div>
+  <div class="row addrow" style="margin-top:6px">
+   <button onclick="addBlock('text')"><span data-ic="type" data-s="16"></span>Teks</button><button onclick="addBlock('image')"><span data-ic="image" data-s="16"></span>Gambar</button>
+   <button onclick="addBlock('animation')"><span data-ic="film" data-s="16"></span>Animasi (file)</button><button onclick="addBlock('video')"><span data-ic="video" data-s="16"></span>Video YouTube/Vimeo</button>
+   <button onclick="addBlock('explainer')"><span data-ic="list" data-s="16"></span>Animasi langkah</button>
+  </div>
+  <p class="hint"><b>Teks</b>: sama seperti editor soal (rumus pakai tanda dolar). <b>Animasi (file)</b>: Lottie (.json), video (.mp4/.webm, maks 25 MB), atau GIF/WebP. <b>Animasi langkah</b>: penjelasan yang muncul bertahap, langkah demi langkah, tanpa perlu membuat video.</p>
+  <div class="row"><button class="pri" onclick="saveLesson()">Simpan materi</button><button class="del" onclick="delLesson()"><span data-ic="trash" data-s="16"></span>Hapus materi</button></div>
+ </section>
+</main>
+
+<!-- ============ MENU YANG AKAN DIBUAT BERIKUTNYA ============ -->
+<main id="tab_terpandu" hidden>
+ <aside class="card"><div class="row" style="margin-top:0"><button class="pri" onclick="newGuided()"><span data-ic="plus" data-s="16"></span>Latihan baru</button></div><div id="guidedlist"></div></aside>
+ <section class="card">
+  <div id="guidedbanner"></div>
+  <div class="two">
+   <div><label style="margin-top:0">Mata pelajaran</label>
+    <select id="gx_subject"><option value="matematika">Matematika</option><option value="bahasa-indonesia">Bahasa Indonesia</option></select></div>
+   <div><label style="margin-top:0">Judul latihan</label><input type="text" id="gx_title" maxlength="200" placeholder="mis. Mengubah 0,25 menjadi pecahan biasa"></div>
+  </div>
+  <div class="two">
+   <div><label>Indikator kompetensi <span class="hint">(opsional)</span></label><select id="gx_ind"></select></div>
+   <div><label>Urutan</label><input type="number" id="gx_pos" min="1" placeholder="otomatis"></div>
+  </div>
+  <label class="chkline"><input type="checkbox" id="gx_pub"> Terbitkan (tampil untuk siswa)</label>
+
+  <label>Soal</label>
+  <div class="tools" id="gx_tools"></div>
+  <textarea id="gx_text" oninput="pv('gx_text')"></textarea><div class="prev" id="pv_gx_text"></div>
+  <div class="row" style="margin-top:8px"><input type="file" id="gx_file" accept="image/*"><button onclick="gxRmImg()">Hapus gambar</button></div>
+  <div id="gx_img"></div>
+
+  <label>Langkah-langkah</label>
+  <div id="gx_steps"></div>
+  <div class="row addrow" style="margin-top:6px"><button onclick="gxAddStep()"><span data-ic="plus" data-s="14"></span>Tambah langkah</button></div>
+  <p class="hint">Tiap langkah punya petunjuk dan satu baris ekspresi. Susun ekspresi dari kiri ke kanan: angka, operator, pecahan, pecahan campuran, dan <b>kotak isian</b>. Siswa mengisi kotak lewat papan tombol khusus (hanya tombol yang Anda izinkan).</p>
+  <div class="row"><button class="pri" onclick="saveGuided()">Simpan latihan</button><button class="del" onclick="delGuided()"><span data-ic="trash" data-s="16"></span>Hapus latihan</button></div>
+ </section>
+</main>
+<main id="tab_isian" hidden>
+ <aside class="card"><div class="row" style="margin-top:0"><button class="pri" onclick="newIsian()"><span data-ic="plus" data-s="16"></span>Soal isian baru</button></div><div id="isianlist"></div></aside>
+ <section class="card">
+  <div id="isianbanner"></div>
+  <div class="two">
+   <div><label style="margin-top:0">Mata pelajaran</label>
+    <select id="ix_subject"><option value="matematika">Matematika</option><option value="bahasa-indonesia">Bahasa Indonesia</option></select></div>
+   <div><label style="margin-top:0">Judul <span class="hint">(untuk daftar di admin)</span></label><input type="text" id="ix_title" maxlength="200" placeholder="mis. Pecahan senilai 0,25"></div>
+  </div>
+  <div class="two">
+   <div><label>Indikator kompetensi <span class="hint">(opsional)</span></label><select id="ix_ind"></select></div>
+   <div><label>Urutan</label><input type="number" id="ix_pos" min="1" placeholder="otomatis"></div>
+  </div>
+  <label class="chkline"><input type="checkbox" id="ix_pub"> Terbitkan (tampil untuk siswa)</label>
+
+  <label>Soal</label>
+  <div class="tools" id="ix_tools"></div>
+  <textarea id="ix_text" oninput="pv('ix_text')"></textarea><div class="prev" id="pv_ix_text"></div>
+  <div class="row" style="margin-top:8px"><input type="file" id="ix_file" accept="image/*"><button onclick="ixRmImg('problemImage','ix_img')">Hapus gambar</button></div>
+  <div id="ix_img"></div>
+
+  <label>Jawaban <span class="hint">(baris yang diisi siswa)</span></label>
+  <div id="ix_steps"></div>
+  <p class="hint">Susun baris jawaban dari angka, operator, teks, pecahan, pecahan campuran, dan <b>kotak isian</b>. Untuk jawaban berupa angka, siswa memakai papan tombol khusus. Untuk jawaban berupa kata (mis. Bahasa Indonesia), pakai <b>Kotak kata</b>: siswa mengetik dengan keyboard biasa dan huruf besar/kecil tidak dibedakan.</p>
+  <div class="two"><div><label>Jumlah percobaan <span class="hint">(setelah habis, jawaban dan pembahasan ditampilkan)</span></label><input type="number" id="ix_att" min="1" max="5" value="2"></div><div></div></div>
+
+  <label>Pembahasan <span class="hint">(tampil setelah siswa benar atau percobaannya habis)</span></label>
+  <div class="tools" id="ix_exptools"></div>
+  <textarea id="ix_exp" oninput="pv('ix_exp')"></textarea><div class="prev" id="pv_ix_exp"></div>
+  <div class="row" style="margin-top:8px"><input type="file" id="ix_expfile" accept="image/*"><button onclick="ixRmImg('expImage','ix_expimg')">Hapus gambar</button></div>
+  <div id="ix_expimg"></div>
+
+  <div class="row"><button class="pri" onclick="saveIsian()">Simpan soal isian</button><button class="del" onclick="delIsian()"><span data-ic="trash" data-s="16"></span>Hapus soal isian</button></div>
+ </section>
+</main>
+<main id="tab_tryout" hidden>
+ <aside class="card"><div class="row" style="margin-top:0"><button class="pri" onclick="newTryout()"><span data-ic="plus" data-s="16"></span>Tryout baru</button></div><div id="tryoutlist"></div></aside>
+ <section class="card">
+  <div id="tryoutbanner"></div>
+  <div class="two">
+   <div><label style="margin-top:0">Mata pelajaran</label>
+    <select id="tx_subject" onchange="txSubjectChanged()"><option value="matematika">Matematika</option><option value="bahasa-indonesia">Bahasa Indonesia</option></select></div>
+   <div><label style="margin-top:0">Judul tryout</label><input type="text" id="tx_title" maxlength="200" placeholder="mis. Tryout TKA Matematika 1"></div>
+  </div>
+  <div class="two">
+   <div><label>Durasi (menit)</label><input type="number" id="tx_dur" min="1" max="300" value="60"></div>
+   <div><label>Urutan</label><input type="number" id="tx_pos" min="1" placeholder="otomatis"></div>
+  </div>
+  <label class="chkline"><input type="checkbox" id="tx_pub"> Terbitkan (tampil untuk siswa)</label>
+  <div id="tx_lock"></div>
+
+  <label>Pilih soal dari bank soal TKA <span class="hint">(centang; urutan soal bisa diatur di daftar terpilih)</span></label>
+  <div class="pickbox" id="tx_pick"></div>
+
+  <label>Soal terpilih <span id="tx_count" class="hint"></span></label>
+  <div id="tx_sel"></div>
+  <div id="tx_cover" class="hint"></div>
+  <div id="tx_warn"></div>
+  <p class="hint">Tryout dikerjakan <b>sekali jalan</b>: waktu dihitung di server, tidak ada umpan balik selama mengerjakan, dan penilaian dilakukan di server. Pembahasan dan laporan per indikator tampil setelah siswa mengumpulkan.</p>
+  <div class="row"><button class="pri" onclick="saveTryout()">Simpan tryout</button><button class="del" onclick="delTryout()"><span data-ic="trash" data-s="16"></span>Hapus tryout</button></div>
+
+  <label>Hasil siswa</label>
+  <div id="tx_sessions"><p class="hint">Simpan tryout dulu untuk melihat hasil siswa.</p></div>
+ </section>
+</main>
+
+</div></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SNIP=[['Pecahan','$\\frac{1}{2}$'],['×','$\\times$'],['÷','$\\div$'],['Pangkat','$x^{2}$'],['Akar','$\\sqrt{9}$'],['Sama dengan','$=$'],['≠','$\\neq$'],['≤','$\\leq$'],['≥','$\\geq$'],['π','$\\pi$'],['°','$^{\\circ}$']];
+const TL={pg:'PG',pg_kompleks:'PG Kompleks',benar_salah:'Benar/Salah'},LET=['A','B','C','D'],SUBJ={matematika:'Matematika','bahasa-indonesia':'Bahasa Indonesia'};
+let D={questions:[],sets:[],indicators:[],lessons:[],guided:[],tryouts:[]},cur=null,curSet=null,imgs={image:'',explanationImage:''};
+const hdr=()=>({'x-admin-key':$('key').value||localStorage.k||'','Content-Type':'application/json'});
+$('key').value=localStorage.k||'';$('key').onchange=()=>{localStorage.k=$('key').value;load().then(ok=>{if(ok&&!cur)blankQ()})};
+
+function say(t,bad){$('msg').textContent=t;$('msg').style.color=bad?'#C0392B':'var(--ok)'}
+async function api(url,opt){
+ if(!(hdr()['x-admin-key']))throw new Error('Isi "Kunci admin" di pojok kanan atas dulu.');
+ let r;try{r=await fetch(url,opt)}catch(e){throw new Error('Tidak bisa terhubung ke server. Pastikan backend masih berjalan dan alamat halaman ini http://localhost:4000/admin')}
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('Gagal (kode '+r.status+')'));return j}
+function fail(e){say(e.message,1);alert(e.message)}
+const send=(m,u,b)=>api(u,{method:m,headers:hdr(),body:b?JSON.stringify(b):undefined});
+
+/* ---------- ikon (garis, gaya sama dengan referensi) ---------- */
+const IC={book:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+ steps:'<path d="M3 20h4v-4h4v-4h4V8h6"/><path d="m17 4 4 4-4 4" opacity="0"/><path d="M15 8V4h6"/>',
+ pencil:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+ clipboard:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+ timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',trash:'<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/>',
+ up:'<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>',down:'<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',panel:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>',
+ chev:'<path d="m9 6 6 6-6 6"/>',left:'<path d="m15 6-6 6 6 6"/>',right:'<path d="m9 6 6 6-6 6"/>',
+ image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 9"/>',
+ film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+ video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>',type:'<path d="M4 7V5h16v2M9 19h6M12 5v14"/>',
+ list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'};
+const ic=(n,s=18)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
+const fillIcons=(root=document)=>root.querySelectorAll('[data-ic]').forEach(e=>{e.innerHTML=ic(e.dataset.ic,+e.dataset.s||20)});
+const SUBJCOL={matematika:'#4B3FD6','bahasa-indonesia':'#E5339A'};
+function segbar(n,total,sub){const k=Math.min(20,Math.max(1,total)),f=Math.min(k,Math.round(n/Math.max(1,total)*k));let h='';for(let i=0;i<k;i++)h+=`<i class="${i<f?'f':''}"></i>`;return `<div class="seg" style="--c:${SUBJCOL[sub]||'#F7861D'}">${h}</div>`}
+function toggleRail(){const r=$('rail').classList.toggle('col');try{localStorage.rail=r?'1':''}catch(e){}}
+try{if(localStorage.rail&&window.innerWidth>900)$('rail').classList.add('col')}catch(e){}
+
+/* ---------- menu kiri (router halaman) ---------- */
+const TITLES={materi:'Materi Pelajaran',terpandu:'Latihan Terpandu',isian:'Soal Isian',soal:'Soal Latihan TKA',set:'Set Soal',ind:'Indikator Kompetensi',tryout:'Soal Tryout'};
+const SUBS={materi:'Susun materi pelajaran dengan teks, gambar, dan animasi penjelasan.',terpandu:'Soal dengan langkah-langkah yang diisi siswa lewat kotak isian dan papan tombol khusus.',isian:'Soal tanpa panduan langkah: siswa mengisi jawabannya sendiri (angka dengan papan tombol khusus, atau kata).',
+ soal:'Buat dan kelola soal pilihan ganda, PG kompleks, dan benar/salah.',set:'Kelompokkan soal menjadi set (bundle) per mata pelajaran.',ind:'Daftar indikator kompetensi yang dipakai soal dan materi.',tryout:'Paket soal ujian dengan waktu berjalan: sekali jalan, waktu dan penilaian di server, laporan per indikator.'};
+const TKA=['soal','set','ind'];
+function show(t){
+ Object.keys(TITLES).forEach(x=>{$('tab_'+x).hidden=x!==t});
+ document.querySelectorAll('.side [data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p===t||(a.dataset.g==='tka'&&TKA.includes(t))));
+ $('sub_tka').classList.toggle('open',TKA.includes(t));
+ document.querySelectorAll('.side [data-s]').forEach(a=>a.classList.toggle('on',a.dataset.s===t));
+ $('ptitle').textContent=TITLES[t];$('psub').textContent=SUBS[t];try{localStorage.page=t}catch(e){}
+ if(t==='set')renderSets();if(t==='ind')renderInds();if(t==='materi')renderLessonList();if(t==='terpandu'){GX=GXS.terpandu;renderSteps();renderGuidedList()}if(t==='isian'){GX=GXS.isian;renderSteps();renderIsianList()}if(t==='tryout'){renderTryoutList();txRenderPick();txRenderSel()}}
+
+/* ---------- data ---------- */
+const cmpSet=(a,b)=>a.subject.localeCompare(b.subject)||a.position-b.position;
+const byPos=(a,b)=>(a.position||0)-(b.position||0);
+const subjSets=s=>D.sets.filter(x=>x.subject===s).sort(cmpSet);
+const subjInds=s=>D.indicators.filter(x=>x.subject===s).sort((a,b)=>a.name.localeCompare(b.name));
+const nIn=id=>D.questions.filter(q=>q.setId===id).length;
+async function load(){
+ try{D=await api('/api/admin/data',{headers:hdr()})}
+ catch(e){D={questions:[],sets:[],indicators:[],lessons:[],guided:[],tryouts:[]};$('list').innerHTML='<p class="hint">'+esc(e.message)+'</p>';return false}
+ D.lessons=D.lessons||[];renderList();fillRefs($('setid').value,$('indid').value);renderSets();renderInds();renderLessonList();fillLessonRefs();renderLessonBanner();D.guided=D.guided||[];renderGuidedList();fillGuidedRefs();renderGuidedBanner();renderIsianList();fillIsianRefs();D.tryouts=D.tryouts||[];renderTryoutList();renderTryoutBanner();txRenderPick();txRenderSel();return true}
+
+/* ---------- soal: daftar ---------- */
+function itemHtml(q){return `<div class="item ${cur&&cur.id===q.id?'on':''}" onclick="pick('${q.id}')"><b>${q.position||'-'}. ${TL[q.type||'pg']}</b>${q.indicator?'':'<span class="tag warn">tanpa indikator</span>'}${q.access==='premium'?'<span class="tag gold">Premium</span>':''}<br><small>${esc((q.text||'(kosong)').slice(0,70))}</small></div>`}
+function renderList(){
+ let h='';
+ [...D.sets].sort(cmpSet).forEach(s=>{
+  const qs=D.questions.filter(q=>q.setId===s.id).sort(byPos);
+  h+=`<div class="grp"><span>${esc(SUBJ[s.subject])} · ${esc(s.title)} (${qs.length}/${s.targetCount})${s.published?'':'<span class="tag warn">Draf</span>'}${s.access==='premium'?'<span class="tag gold">Premium</span>':''}</span><button class="small" onclick="newQ('${s.id}')">${ic('plus',14)}soal</button></div>`+segbar(qs.length,s.targetCount,s.subject)+qs.map(itemHtml).join('')});
+ const orphan=D.questions.filter(q=>!D.sets.some(s=>s.id===q.setId));
+ if(orphan.length)h+='<div class="grp">Tanpa set (pindahkan ke set)</div>'+orphan.map(itemHtml).join('');
+ $('list').innerHTML=h||'<p class="hint">Belum ada soal. Buat set dulu di tab Set, lalu tambah soal.</p>'}
+
+/* ---------- soal: form ---------- */
+document.querySelectorAll('.tools').forEach(t=>SNIP.forEach(([n,s])=>{const b=document.createElement('button');b.textContent=n;
+ b.onclick=()=>{const ta=$(t.dataset.for),p=ta.selectionStart;ta.setRangeText(s,p,ta.selectionEnd,'end');ta.focus();prev()};t.appendChild(b)}));
+LET.forEach(k=>{
+ $('opts').insertAdjacentHTML('beforeend',`<div><div class="opt"><b>${k}</b><input type="text" id="o_${k}" placeholder="Pilihan ${k}"></div><div class="prev" id="p_o_${k}"></div></div>`);
+ $('chks').insertAdjacentHTML('beforeend',`<label class="chk"><input type="checkbox" value="${k}"> ${k}</label>`)});
+[0,1,2].forEach(i=>$('stmts').insertAdjacentHTML('beforeend',`<div class="stmt"><div class="opt"><b>${i+1}</b><input type="text" id="s_${i}" placeholder="Pernyataan ${i+1}"><select id="v_${i}" style="width:110px"><option value="B">Benar</option><option value="S">Salah</option></select></div><div class="prev" id="p_s_${i}"></div></div>`));
+function setType(){const t=$('type').value;$('sec_opts').hidden=t==='benar_salah';$('sec_bs').hidden=t!=='benar_salah';$('ans_pg').hidden=t!=='pg';$('ans_multi').hidden=t!=='pg_kompleks'}
+function render(el,txt){el.textContent=txt;if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}
+function prev(){render($('p_text'),$('text').value);render($('p_explanation'),$('explanation').value);LET.forEach(k=>render($('p_o_'+k),$('o_'+k).value));[0,1,2].forEach(i=>render($('p_s_'+i),$('s_'+i).value))}
+document.addEventListener('input',prev);window.addEventListener('load',()=>setTimeout(prev,500));
+
+// isi pilihan Set & Indikator sesuai mata pelajaran yang dipilih
+function fillRefs(setId,indId){
+ const sub=$('subject').value,ss=subjSets(sub);
+ $('setid').innerHTML=ss.map(s=>`<option value="${s.id}">${esc(s.title)} (${nIn(s.id)}/${s.targetCount})</option>`).join('')||'<option value="">(belum ada set: buat di tab Set)</option>';
+ $('indid').innerHTML='<option value="">(tanpa indikator)</option>'+subjInds(sub).map(i=>`<option value="${i.id}">${esc(i.name)}</option>`).join('');
+ if(setId&&ss.some(s=>s.id===setId))$('setid').value=setId;
+ if(indId&&D.indicators.some(i=>i.id===indId&&i.subject===sub))$('indid').value=indId}
+$('subject').onchange=()=>fillRefs();
+
+function showImg(k){$('img_'+k).innerHTML=imgs[k]?`<img class="thumb" src="${esc(imgs[k])}">`:''}
+function rm(k){imgs[k]='';showImg(k)}
+['image','explanationImage'].forEach(k=>$('f_'+k).onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;const fd=new FormData();fd.append('image',f);
+ try{const j=await api('/api/upload',{method:'POST',headers:{'x-admin-key':hdr()['x-admin-key']},body:fd});imgs[k]=j.url;showImg(k);e.target.value=''}catch(err){fail(err)}});
+
+function fill(q){cur=q.id?q:null;const t=q.type||'pg';
+ $('subject').value=q.subject;fillRefs(q.setId,q.indicatorId);
+ $('pos').value=q.position||'';$('type').value=t;$('access').value=q.access||'free';
+ $('text').value=q.text;$('explanation').value=q.explanation;$('answer').value=q.answer||'A';
+ LET.forEach(k=>{$('o_'+k).value=(q.options||{})[k]||'';document.querySelector(`#chks input[value="${k}"]`).checked=(q.answers||[]).includes(k)});
+ [0,1,2].forEach(i=>{const s=(q.statements||[])[i]||{text:'',value:true};$('s_'+i).value=s.text;$('v_'+i).value=s.value?'B':'S'});
+ imgs={image:q.image||'',explanationImage:q.explanationImage||''};showImg('image');showImg('explanationImage');setType();prev();renderList();say('')}
+const pick=id=>{show('soal');fill(D.questions.find(q=>q.id===id))};
+function blankQ(setId){const s=D.sets.find(x=>x.id===setId);
+ fill({subject:s?s.subject:$('subject').value,setId:s?s.id:'',indicatorId:'',position:'',access:'free',type:'pg',text:'',image:'',options:{A:'',B:'',C:'',D:''},answer:'A',answers:[],statements:[],explanation:'',explanationImage:''})}
+function newQ(setId){show('soal');blankQ(setId)}
+
+async function save(){
+ const t=$('type').value;
+ const body={subject:$('subject').value,setId:$('setid').value,position:$('pos').value,indicatorId:$('indid').value,access:$('access').value,type:t,
+  text:$('text').value,image:imgs.image,explanation:$('explanation').value,explanationImage:imgs.explanationImage,
+  options:{A:$('o_A').value,B:$('o_B').value,C:$('o_C').value,D:$('o_D').value},answer:$('answer').value,
+  answers:[...document.querySelectorAll('#chks input:checked')].map(i=>i.value),
+  statements:[0,1,2].map(i=>({text:$('s_'+i).value,value:$('v_'+i).value==='B'}))};
+ if(!body.setId)return fail(new Error('Pilih set dulu. Kalau belum ada, buat di tab Set.'));
+ if(!body.text.trim())return fail(new Error('Teks soal wajib diisi.'));
+ if(t!=='benar_salah'&&LET.some(k=>!body.options[k].trim()))return fail(new Error('Pilihan A, B, C, dan D semuanya harus diisi.'));
+ if(t==='pg_kompleks'&&body.answers.length<2)return fail(new Error('Soal PG kompleks: centang minimal 2 jawaban yang benar.'));
+ if(t==='benar_salah'&&body.statements.some(s=>!s.text.trim()))return fail(new Error('Ketiga pernyataan harus diisi.'));
+ if(!cur){const s=D.sets.find(x=>x.id===body.setId);if(s&&nIn(s.id)>=s.targetCount&&!confirm(`${s.title} sudah berisi ${nIn(s.id)} soal (target ${s.targetCount}). Tetap tambah soal?`))return}
+ say('Menyimpan...');
+ try{const j=await send(cur?'PUT':'POST',cur?'/api/questions/'+cur.id:'/api/questions',body);
+  await load();cur=D.questions.find(q=>q.id===j.id)||null;renderList();say('Tersimpan \u2713');alert('Soal berhasil disimpan.')}catch(e){fail(e)}}
+async function del(){if(!cur||!confirm('Hapus soal ini?'))return;
+ try{await send('DELETE','/api/questions/'+cur.id);await load();newQ()}catch(e){fail(e)}}
+
+/* ---------- set ---------- */
+function renderSets(){
+ let h='';
+ ['matematika','bahasa-indonesia'].forEach(sub=>{
+  h+=`<div class="grp">${esc(SUBJ[sub])}</div>`;
+  h+=subjSets(sub).map(s=>`<div class="item ${curSet&&curSet.id===s.id?'on':''}" onclick="pickSet('${s.id}')"><b>${esc(s.title)}</b> <small>${nIn(s.id)}/${s.targetCount} soal</small>${s.published?'':'<span class="tag warn">Draf</span>'}${s.access==='premium'?'<span class="tag gold">Premium</span>':''}${segbar(nIn(s.id),s.targetCount,s.subject)}</div>`).join('')||'<p class="hint">Belum ada set.</p>'});
+ $('setlist').innerHTML=h}
+function fillSet(s){curSet=s.id?s:null;$('sv_subject').value=s.subject;$('sv_title').value=s.title||'';$('sv_target').value=s.targetCount||30;$('sv_pos').value=s.position||'';$('sv_access').value=s.access||'free';$('sv_pub').checked=!!s.published;renderSets()}
+const pickSet=id=>fillSet(D.sets.find(s=>s.id===id));
+const newSet=()=>fillSet({subject:'matematika',title:'',targetCount:30,access:'free',published:false});
+async function saveSet(){
+ const b={subject:$('sv_subject').value,title:$('sv_title').value,targetCount:$('sv_target').value,position:$('sv_pos').value,access:$('sv_access').value,published:$('sv_pub').checked};
+ if(!b.title.trim())return fail(new Error('Nama set wajib diisi (mis. Set 1).'));
+ if(b.published&&curSet&&nIn(curSet.id)===0)say('Catatan: set masih kosong, belum akan tampil di aplikasi.',1);
+ try{const j=await send(curSet?'PUT':'POST',curSet?'/api/admin/sets/'+curSet.id:'/api/admin/sets',b);await load();curSet=D.sets.find(s=>s.id===j.id)||null;renderSets();say('Set tersimpan \u2713');alert('Set berhasil disimpan.')}catch(e){fail(e)}}
+async function delSet(){if(!curSet||!confirm('Hapus set ini?'))return;
+ try{await send('DELETE','/api/admin/sets/'+curSet.id);await load();newSet()}catch(e){fail(e)}}
+
+/* ---------- indikator ---------- */
+function renderInds(){
+ let h='';
+ ['matematika','bahasa-indonesia'].forEach(sub=>{
+  h+=`<div class="grp" style="font-size:15px;color:var(--ink)">${esc(SUBJ[sub])}</div>`;
+  h+=subjInds(sub).map(i=>{const n=D.questions.filter(q=>q.indicatorId===i.id).length;
+   return `<div class="indrow"><input type="text" id="ni_${i.id}" value="${esc(i.name)}" maxlength="300"><small class="hint">${n} soal</small><button class="small" onclick="saveInd('${i.id}')">Simpan</button><button class="small del" onclick="delInd('${i.id}')">Hapus</button></div>`}).join('')||'<p class="hint">Belum ada indikator.</p>';
+  h+=`<div class="indrow"><input type="text" id="na_${sub}" placeholder="Tambah indikator baru, mis. Menjumlahkan pecahan berpenyebut berbeda" maxlength="300"><button class="small pri" onclick="addInd('${sub}')">+ Tambah</button></div>`});
+ $('indbox').innerHTML=h}
+async function addInd(sub){const name=$('na_'+sub).value;if(!name.trim())return fail(new Error('Tulis nama indikatornya dulu.'));
+ try{await send('POST','/api/admin/indicators',{subject:sub,name});await load();say('Indikator ditambahkan \u2713')}catch(e){fail(e)}}
+async function saveInd(id){try{await send('PUT','/api/admin/indicators/'+id,{name:$('ni_'+id).value});await load();say('Indikator disimpan \u2713')}catch(e){fail(e)}}
+async function delInd(id){if(!confirm('Hapus indikator ini?'))return;try{await send('DELETE','/api/admin/indicators/'+id);await load();say('Indikator dihapus')}catch(e){fail(e)}}
+
+/* ---------- materi ---------- */
+let curLesson=null,blocks=[];
+const BT={text:'Teks',image:'Gambar',animation:'Animasi',video:'Video',explainer:'Animasi langkah'};
+const snipBtns=id=>SNIP.map((s,k)=>`<button class="small" type="button" onclick="snip('${id}',${k})">${esc(s[0])}</button>`).join('');
+function snip(id,k){const ta=$(id),p=ta.selectionStart;ta.setRangeText(SNIP[k][1],p,ta.selectionEnd,'end');ta.focus();ta.dispatchEvent(new Event('input',{bubbles:true}))}
+const pv=id=>render($('pv_'+id),$(id).value);
+function embedOf(u){try{const x=new URL(u);if(!/^https?:$/.test(x.protocol))return null;const h=x.hostname.replace(/^(www|m)\./,'');let id=null,m;
+ if(h==='youtube.com'||h==='youtube-nocookie.com'){if(x.pathname==='/watch')id=x.searchParams.get('v');else if((m=x.pathname.match(/^\/(embed|shorts|live)\/([\w-]{6,20})/)))id=m[2]}
+ else if(h==='youtu.be')id=x.pathname.slice(1);
+ else if(h==='vimeo.com'||h==='player.vimeo.com'){m=x.pathname.match(/\/(?:video\/)?(\d{6,12})/);return m?'https://player.vimeo.com/video/'+m[1]:null}
+ return id&&/^[\w-]{6,20}$/.test(id)?'https://www.youtube-nocookie.com/embed/'+id:null}catch(e){return null}}
+
+function renderLessonBanner(){$('lessonbanner').innerHTML=D.lessonsMissing?'<div class="banner">Tabel materi belum ada di database. Jalankan migration-6.sql di Supabase (SQL Editor), lalu muat ulang halaman ini.</div>':''}
+function renderLessonList(){
+ let h='';
+ ['matematika','bahasa-indonesia'].forEach(sub=>{
+  h+=`<div class="grp">${esc(SUBJ[sub])}</div>`;
+  h+=(D.lessons||[]).filter(l=>l.subject===sub).sort(byPos).map(l=>`<div class="item ${curLesson&&curLesson.id===l.id?'on':''}" onclick="pickLesson('${l.id}')"><b>${l.position||'-'}. ${esc(l.title)}</b>${l.published?'':'<span class="tag warn">Draf</span>'}<br><small>${(l.blocks||[]).length} blok</small></div>`).join('')||'<p class="hint">Belum ada materi.</p>'});
+ $('lessonlist').innerHTML=h}
+function fillLessonRefs(indId){const sub=$('ls_subject').value,keep=indId===undefined?$('ls_ind').value:indId;
+ $('ls_ind').innerHTML='<option value="">(tidak terkait indikator)</option>'+subjInds(sub).map(i=>`<option value="${i.id}">${esc(i.name)}</option>`).join('');
+ if(keep&&D.indicators.some(i=>i.id===keep&&i.subject===sub))$('ls_ind').value=keep}
+$('ls_subject').onchange=()=>fillLessonRefs();
+function fillLesson(l){curLesson=l.id?l:null;$('ls_subject').value=l.subject||'matematika';fillLessonRefs(l.indicatorId||'');
+ $('ls_title').value=l.title||'';$('ls_pos').value=l.position||'';$('ls_pub').checked=!!l.published;
+ blocks=JSON.parse(JSON.stringify(l.blocks||[]));renderBlocks();renderLessonList();say('')}
+function blankLesson(){fillLesson({subject:$('ls_subject').value||'matematika',title:'',published:false,blocks:[{type:'text',text:''}]})}
+const pickLesson=id=>{show('materi');fillLesson(D.lessons.find(l=>l.id===id))};
+const newLesson=()=>{show('materi');blankLesson()};
+
+/* blok isi materi */
+const NEWB={text:()=>({type:'text',text:''}),image:()=>({type:'image',url:'',caption:''}),animation:()=>({type:'animation',url:'',kind:'',caption:'',loop:true}),video:()=>({type:'video',url:'',caption:''}),explainer:()=>({type:'explainer',title:'',steps:[{text:'',image:''}]})};
+function addBlock(t){blocks.push(NEWB[t]());renderBlocks();const el=$('blk_'+(blocks.length-1));if(el&&el.scrollIntoView)el.scrollIntoView({block:'center'})}
+function moveBlock(i,d){const j=i+d;if(j<0||j>=blocks.length)return;[blocks[i],blocks[j]]=[blocks[j],blocks[i]];renderBlocks()}
+function delBlock(i){if(!confirm('Hapus blok ini?'))return;blocks.splice(i,1);renderBlocks()}
+function addStep(i){blocks[i].steps.push({text:'',image:''});blocks[i]._cur=blocks[i].steps.length-1;renderBlocks()}
+function delStep(i,j){const b=blocks[i];if(b.steps.length<2)return fail(new Error('Animasi langkah minimal punya satu langkah.'));b.steps.splice(j,1);renderBlocks()}
+function moveStep(i,j,d){const s=blocks[i].steps,k=j+d;if(k<0||k>=s.length)return;[s[j],s[k]]=[s[k],s[j]];renderBlocks()}
+
+function animPreview(b,i){
+ if(!b.url)return '<p class="hint">Belum ada file. Pilih file animasi di atas.</p>';
+ if(b.kind==='lottie')return `<div class="lot" id="lot_${i}"></div>`;
+ if(b.kind==='video')return `<video class="vid" src="${esc(b.url)}" controls ${b.loop!==false?'loop':''} muted playsinline></video>`;
+ return `<img class="thumb" src="${esc(b.url)}">`}
+function videoPreview(b){if(!b.url)return '';const e=embedOf(b.url);
+ return e?`<iframe class="vid" src="${esc(e)}" allowfullscreen style="margin-top:8px"></iframe>`:'<p class="hint" style="color:#C0392B">Tautan belum dikenali. Pakai tautan YouTube atau Vimeo.</p>'}
+function explainerHtml(b,i){
+ const steps=b.steps.map((s,j)=>`<div class="step"><div class="bhead"><b>Langkah ${j+1}</b><span><button class="small" title="Naikkan" onclick="moveStep(${i},${j},-1)">${ic('up',15)}</button><button class="small" title="Turunkan" onclick="moveStep(${i},${j},1)">${ic('down',15)}</button><button class="small del" title="Hapus langkah" onclick="delStep(${i},${j})">${ic('x',15)}</button></span></div>
+  <div class="tools">${snipBtns(`be_${i}_${j}`)}</div>
+  <textarea id="be_${i}_${j}" oninput="blocks[${i}].steps[${j}].text=this.value;pv('be_${i}_${j}');plShow(${i})">${esc(s.text)}</textarea><div class="prev" id="pv_be_${i}_${j}"></div>
+  <input type="file" accept="image/*" onchange="upStep(${i},${j},this)" style="margin-top:8px">${s.image?`<div><img class="thumb" src="${esc(s.image)}"></div>`:''}</div>`).join('');
+ return `<input type="text" placeholder="Judul animasi (opsional)" value="${esc(b.title)}" oninput="blocks[${i}].title=this.value">${steps}<button class="small" onclick="addStep(${i})">${ic('plus',14)}Langkah</button><div class="player" id="pl_${i}"></div>`}
+function plShow(i){const b=blocks[i];if(!b||b.type!=='explainer'||!$('pl_'+i))return;const n=b.steps.length;b._cur=Math.max(0,Math.min(b._cur||0,n-1));const s=b.steps[b._cur];
+ $('pl_'+i).innerHTML=`<div class="bhead"><b>Pratinjau: langkah ${b._cur+1} dari ${n}</b><span><button class="small" title="Langkah sebelumnya" onclick="plGo(${i},-1)">${ic('left',15)}</button><button class="small" title="Langkah berikutnya" onclick="plGo(${i},1)">${ic('right',15)}</button></span></div><div class="prev" id="plt_${i}"></div>${s.image?`<img class="thumb" src="${esc(s.image)}">`:''}`;
+ render($('plt_'+i),s.text)}
+const plGo=(i,d)=>{const b=blocks[i];b._cur=(b._cur||0)+d;plShow(i)};
+function blockHtml(b,i){
+ const head=`<div class="bhead"><b>${i+1}. ${BT[b.type]}</b><span><button class="small" title="Naikkan" onclick="moveBlock(${i},-1)">${ic('up',15)}</button><button class="small" title="Turunkan" onclick="moveBlock(${i},1)">${ic('down',15)}</button><button class="small del" title="Hapus blok" onclick="delBlock(${i})">${ic('x',15)}</button></span></div>`;
+ let body='';
+ if(b.type==='text')body=`<div class="tools">${snipBtns('bt_'+i)}</div><textarea id="bt_${i}" oninput="blocks[${i}].text=this.value;pv('bt_${i}')">${esc(b.text)}</textarea><div class="prev" id="pv_bt_${i}"></div>`;
+ else if(b.type==='image')body=`<input type="file" accept="image/*" onchange="upBlock(${i},this)">${b.url?`<div><img class="thumb" src="${esc(b.url)}"></div>`:''}<input type="text" placeholder="Keterangan gambar (opsional)" value="${esc(b.caption)}" oninput="blocks[${i}].caption=this.value" style="margin-top:8px">`;
+ else if(b.type==='animation')body=`<input type="file" accept=".json,application/json,video/mp4,video/webm,image/gif,image/webp" onchange="upBlock(${i},this)">${animPreview(b,i)}<label class="chkline"><input type="checkbox" ${b.loop!==false?'checked':''} onchange="blocks[${i}].loop=this.checked;renderBlocks()"> Ulangi terus</label><input type="text" placeholder="Keterangan (opsional)" value="${esc(b.caption)}" oninput="blocks[${i}].caption=this.value">`;
+ else if(b.type==='video')body=`<input type="text" placeholder="Tempel tautan YouTube atau Vimeo" value="${esc(b.url)}" onchange="blocks[${i}].url=this.value.trim();renderBlocks()">${videoPreview(b)}<input type="text" placeholder="Keterangan (opsional)" value="${esc(b.caption)}" oninput="blocks[${i}].caption=this.value" style="margin-top:8px">`;
+ else if(b.type==='explainer')body=explainerHtml(b,i);
+ return `<div class="block" id="blk_${i}">${head}${body}</div>`}
+function renderBlocks(){
+ $('blockbox').innerHTML=blocks.map(blockHtml).join('')||'<p class="hint">Belum ada isi. Tambahkan blok dengan tombol di bawah.</p>';
+ blocks.forEach((b,i)=>{
+  if(b.type==='text')pv('bt_'+i);
+  if(b.type==='explainer'){b.steps.forEach((s,j)=>pv(`be_${i}_${j}`));plShow(i)}
+  if(b.type==='animation'&&b.kind==='lottie'&&b.url&&window.lottie&&$('lot_'+i))lottie.loadAnimation({container:$('lot_'+i),renderer:'svg',loop:b.loop!==false,autoplay:true,path:b.url})})}
+
+async function uploadFile(file){const fd=new FormData();fd.append('image',file);return api('/api/upload',{method:'POST',headers:{'x-admin-key':hdr()['x-admin-key']},body:fd})}
+async function upBlock(i,input){const f=input.files[0];if(!f)return;say('Mengunggah...');
+ try{const j=await uploadFile(f),b=blocks[i];
+  if(b.type==='image'&&j.kind!=='image')throw new Error('Untuk blok Gambar, pilih file gambar (png/jpg/gif/webp).');
+  b.url=j.url;if(b.type==='animation')b.kind=j.kind;say('Terunggah \u2713');renderBlocks()}catch(e){fail(e);input.value=''}}
+async function upStep(i,j,input){const f=input.files[0];if(!f)return;say('Mengunggah...');
+ try{const r=await uploadFile(f);if(r.kind!=='image')throw new Error('Gambar langkah harus berupa file gambar.');blocks[i].steps[j].image=r.url;say('Terunggah \u2713');renderBlocks()}catch(e){fail(e);input.value=''}}
+
+const lessonBody=()=>({subject:$('ls_subject').value,title:$('ls_title').value,indicatorId:$('ls_ind').value,position:$('ls_pos').value,published:$('ls_pub').checked,
+ blocks:JSON.parse(JSON.stringify(blocks,(k,v)=>k[0]==='_'?undefined:v))});
+async function saveLesson(){
+ const b=lessonBody();
+ if(!b.title.trim())return fail(new Error('Judul materi wajib diisi.'));
+ for(let n=0;n<blocks.length;n++){const k=blocks[n];
+  if(k.type==='image'&&!k.url)return fail(new Error(`Blok ${n+1} (Gambar): pilih file gambarnya dulu.`));
+  if(k.type==='animation'&&!k.url)return fail(new Error(`Blok ${n+1} (Animasi): pilih file animasinya dulu.`));
+  if(k.type==='video'&&!embedOf(k.url))return fail(new Error(`Blok ${n+1} (Video): tempel tautan YouTube atau Vimeo yang benar.`))}
+ say('Menyimpan...');
+ try{const j=await send(curLesson?'PUT':'POST',curLesson?'/api/admin/lessons/'+curLesson.id:'/api/admin/lessons',b);
+  await load();fillLesson(D.lessons.find(x=>x.id===j.id)||j);say('Tersimpan \u2713');alert('Materi berhasil disimpan.')}catch(e){fail(e)}}
+async function delLesson(){if(!curLesson||!confirm('Hapus materi ini?'))return;
+ try{await send('DELETE','/api/admin/lessons/'+curLesson.id);await load();blankLesson()}catch(e){fail(e)}}
+
+/* ---------- pembuat ekspresi: Latihan Terpandu & Soal Isian ---------- */
+const newGX=kind=>({kind,steps:[],problemImage:'',expImage:'',open:null});
+const GXS={terpandu:newGX('terpandu'),isian:newGX('isian')};
+let GX=GXS.terpandu,curGuided=null,curIsian=null,gxN=100;
+const PX=()=>GX.kind==='isian'?'ix':'gx'; // awalan id elemen supaya dua halaman tidak bentrok
+const PADN={num:'Angka saja (0-9)',dec:'Angka + koma',expr:'Angka + operator (+ − × ÷)',op:'Pilih operator saja'},OPS=['+','−','×','÷','=','<','>'];
+const padOpts=()=>GX.kind==='isian'?{...PADN,text:'Kata/teks (keyboard biasa)'}:PADN;
+const newCell=t=>({num:()=>({t:'num',v:''}),op:()=>({t:'op',v:'='}),text:()=>({t:'text',v:''}),
+ blank:()=>({t:'blank',id:'b'+(++gxN),pad:'num',ans:[],max:0,msgs:[]}),blanktext:()=>({t:'blank',id:'b'+(++gxN),pad:'text',ans:[],max:0,msgs:[]}),
+ frac:()=>({t:'frac',n:[newCell('blank')],d:[newCell('blank')]}),mixed:()=>({t:'mixed',w:[newCell('blank')],n:[newCell('blank')],d:[newCell('num')]})})[t]();
+const gl=(si,path)=>path===''?GX.steps[si].expr:path.split('.').reduce((o,k)=>o[k],GX.steps[si].expr);
+const pth=(path,k)=>(path===''?'':path+'.')+k;
+const gcell=(si,P)=>{const p=P.split('.'),k=p.pop();return gl(si,p.join('.'))[k]};
+
+function pal(si,path,simple){
+ const kt=GX.kind==='isian';
+ if(simple)return `<span class="pal"><select class="cin addsel" onchange="gxAddSel(${si},'${path}',this)"><option value="">+ Tambah</option><option value="num">Angka</option><option value="blank">Kotak isian</option>${kt?'<option value="blanktext">Kotak kata</option>':''}<option value="op">Operator</option><option value="text">Teks</option></select></span>`;
+ const b=(t,l)=>`<button class="small" onclick="gxAdd(${si},'${path}','${t}')">${l}</button>`;
+ return `<span class="pal">${b('num','+ Angka')}${b('blank','+ Kotak isian')}${kt?b('blanktext','+ Kotak kata'):''}${b('op','+ Operator')}${b('text','+ Teks')}${b('frac','+ Pecahan')}${b('mixed','+ Pecahan campuran')}</span>`}
+function gxAddSel(si,path,el){const t=el.value;el.value='';if(t)gxAdd(si,path,t)}
+function listEd(si,path,simple){const list=gl(si,path);
+ return `<span class="lst">${list.map((c,k)=>cellEd(si,path,k,c)).join('')||'<em class="hint">kosong</em>'}</span>${pal(si,path,simple)}`}
+function cellEd(si,path,k,c){
+ const P=pth(path,k),act=f=>`event.stopPropagation();${f}`;
+ const bar=`<span class="cbar"><i title="Geser kiri" onclick="${act(`gxMove(${si},'${path}',${k},-1)`)}">‹</i><i title="Geser kanan" onclick="${act(`gxMove(${si},'${path}',${k},1)`)}">›</i><i title="Hapus" onclick="${act(`gxDel(${si},'${path}',${k})`)}">×</i></span>`;
+ if(c.t==='num')return `<span class="cell">${bar}<input class="cin" style="width:${Math.max(7,(c.v||'').length+3)}ch" value="${esc(c.v)}" placeholder="angka" oninput="gxSet(${si},'${path}',${k},'v',this.value)"></span>`;
+ if(c.t==='op')return `<span class="cell">${bar}<select class="cin" onchange="gxSet(${si},'${path}',${k},'v',this.value)">${OPS.map(o=>`<option ${o===c.v?'selected':''}>${o}</option>`).join('')}</select></span>`;
+ if(c.t==='text')return `<span class="cell">${bar}<input class="cin" style="width:11ch" value="${esc(c.v)}" placeholder="teks (cm, kg)" oninput="gxSet(${si},'${path}',${k},'v',this.value)"></span>`;
+ if(c.t==='blank')return `<span class="cell cblank ${GX.open===si+'|'+P?'on':''}" title="Klik untuk mengatur kotak isian ini" onclick="gxOpen(${si},'${P}')">${bar}<span class="bx">${esc((c.ans&&c.ans[0])||(c.pad==='text'?'abc':'?'))}</span></span>`;
+ if(c.t==='frac')return `<span class="cell cfrac">${bar}<span class="fp">${listEd(si,P+'.n',true)}</span><span class="fline"></span><span class="fp">${listEd(si,P+'.d',true)}</span></span>`;
+ if(c.t==='mixed')return `<span class="cell cmixed">${bar}<span class="fp">${listEd(si,P+'.w',true)}</span><span class="cfrac2"><span class="fp">${listEd(si,P+'.n',true)}</span><span class="fline"></span><span class="fp">${listEd(si,P+'.d',true)}</span></span></span>`;
+ return ''}
+function exHtml(list){return list.map(c=>{
+ if(c.t==='num')return `<span class="x-n">${esc(c.v)}</span>`;
+ if(c.t==='op')return `<span class="x-o">${esc(c.v)}</span>`;
+ if(c.t==='text')return `<span class="x-t">${esc(c.v)}</span>`;
+ if(c.t==='blank')return `<span class="x-b" ${c.pad==='text'?'style="min-width:140px"':''} title="Jawaban: ${esc((c.ans||[]).join(' / '))}"></span>`;
+ const fr=`<span class="x-f"><span>${exHtml(c.n)}</span><span class="x-l"></span><span>${exHtml(c.d)}</span></span>`;
+ if(c.t==='frac')return fr;
+ if(c.t==='mixed')return `<span class="x-m"><span>${exHtml(c.w)}</span>${fr}</span>`;
+ return ''}).join('')}
+const gxPrev=si=>{const e=$(PX()+'expv_'+si);if(e)e.innerHTML=exHtml(GX.steps[si].expr)||'<span class="hint">Ekspresi masih kosong</span>'};
+
+function bcfg(si){
+ if(!GX.open||!GX.open.startsWith(si+'|'))return '';
+ const c=gcell(si,GX.open.slice((si+'|').length));if(!c||c.t!=='blank')return '';
+ const po=padOpts();
+ return `<div class="bcfg"><b>Pengaturan kotak isian</b>
+  <div class="two"><div><label>Jenis papan tombol / keyboard</label><select onchange="gxCfg(${si},'pad',this.value)">${Object.keys(po).map(p=>`<option value="${p}" ${p===c.pad?'selected':''}>${po[p]}</option>`).join('')}</select></div>
+  <div><label>Jawaban benar <span class="hint">(${c.pad==='text'?'huruf besar/kecil tidak dibedakan; ':''}lebih dari satu: pisahkan dengan titik koma)</span></label><input type="text" value="${esc((c.ans||[]).join('; '))}" placeholder="${c.pad==='text'?'mis. apotek':'mis. 25'}" oninput="gxCfgAns(${si},this.value)"></div></div>
+  <label>Pesan untuk kesalahan umum <span class="hint">(satu baris per pesan, tulis: jawaban salah => pesan)</span></label>
+  <textarea style="min-height:60px" placeholder="${c.pad==='text'?'apotik => Ejaan bakunya memakai huruf e.':'0,25 => Ingat, 0,25 artinya 25 per 100.'}" oninput="gxCfgMsgs(${si},this.value)">${esc((c.msgs||[]).map(m=>m.v+' => '+m.m).join('\n'))}</textarea></div>`}
+function gxCell(si){return gcell(si,GX.open.slice((si+'|').length))}
+function gxCfg(si,f,v){gxCell(si)[f]=v;renderSteps()}
+function gxCfgAns(si,v){const c=gxCell(si);c.ans=v.split(';').map(x=>x.trim()).filter(Boolean);const bx=document.querySelector(`#${PX()}s_${si} .cblank.on .bx`);if(bx)bx.textContent=c.ans[0]||(c.pad==='text'?'abc':'?');gxPrev(si)}
+function gxCfgMsgs(si,v){gxCell(si).msgs=v.split('\n').map(l=>{const i=l.indexOf('=>');return i<0?null:{v:l.slice(0,i).trim(),m:l.slice(i+2).trim()}}).filter(x=>x&&x.v&&x.m)}
+
+function gxAdd(si,path,t){const l=gl(si,path);if(path!==''&&(t==='frac'||t==='mixed'))return;l.push(newCell(t));if(t==='blank'||t==='blanktext')GX.open=si+'|'+pth(path,l.length-1);renderSteps()}
+function gxDel(si,path,k){gl(si,path).splice(k,1);GX.open=null;renderSteps()}
+function gxMove(si,path,k,d){const l=gl(si,path),j=k+d;if(j<0||j>=l.length)return;[l[k],l[j]]=[l[j],l[k]];GX.open=null;renderSteps()}
+function gxSet(si,path,k,f,v){gl(si,path)[k][f]=v;gxPrev(si)}
+function gxOpen(si,P){const key=si+'|'+P;GX.open=GX.open===key?null:key;renderSteps()}
+
+function stepHtml(s,si){
+ const px=PX();
+ if(GX.kind==='isian')return `<div class="block" id="${px}s_${si}">
+  <label style="margin-top:0">Baris jawaban <span class="hint">(susun dari kiri ke kanan; klik kotak isian untuk mengatur jawabannya)</span></label>
+  <div class="exed">${listEd(si,'',false)}</div>${bcfg(si)}
+  <label>Pratinjau tampilan siswa</label><div class="prev expv" id="${px}expv_${si}"></div>
+  <label>Petunjuk bila salah <span class="hint">(opsional)</span></label><input type="text" value="${esc(s.hint)}" oninput="GX.steps[${si}].hint=this.value"></div>`;
+ return `<div class="block" id="${px}s_${si}"><div class="bhead"><b>Langkah ${si+1}</b><span><button class="small" title="Naikkan" onclick="gxMoveStep(${si},-1)">${ic('up',15)}</button><button class="small" title="Turunkan" onclick="gxMoveStep(${si},1)">${ic('down',15)}</button><button class="small del" title="Hapus langkah" onclick="gxDelStep(${si})">${ic('x',15)}</button></span></div>
+  <label style="margin-top:0">Petunjuk untuk siswa</label>
+  <div class="tools">${snipBtns(px+'n_'+si)}</div>
+  <textarea id="${px}n_${si}" style="min-height:60px" placeholder="mis. Tulis 0,25 sebagai pecahan per 100." oninput="GX.steps[${si}].instruction=this.value;pv('${px}n_${si}')">${esc(s.instruction)}</textarea><div class="prev" id="pv_${px}n_${si}"></div>
+  <label>Ekspresi <span class="hint">(susun dari kiri ke kanan; klik kotak isian untuk mengatur jawabannya)</span></label>
+  <div class="exed">${listEd(si,'',false)}</div>${bcfg(si)}
+  <label>Pratinjau tampilan siswa</label><div class="prev expv" id="${px}expv_${si}"></div>
+  <div class="two"><div><label>Petunjuk bila salah <span class="hint">(opsional)</span></label><input type="text" value="${esc(s.hint)}" oninput="GX.steps[${si}].hint=this.value"></div>
+  <div><label>Pesan setelah benar <span class="hint">(opsional)</span></label><input type="text" value="${esc(s.okMsg)}" oninput="GX.steps[${si}].okMsg=this.value"></div></div></div>`}
+function renderSteps(){const px=PX();
+ $(px+'_steps').innerHTML=GX.steps.map(stepHtml).join('')||'<p class="hint">Belum ada langkah. Klik "Tambah langkah" di bawah.</p>';
+ GX.steps.forEach((s,si)=>{if(GX.kind!=='isian')pv(px+'n_'+si);gxPrev(si)})}
+const gxAddStep=()=>{GX=GXS.terpandu;GX.steps.push({instruction:'',expr:[],hint:'',okMsg:''});renderSteps()};
+function gxMoveStep(si,d){const j=si+d;if(j<0||j>=GX.steps.length)return;[GX.steps[si],GX.steps[j]]=[GX.steps[j],GX.steps[si]];GX.open=null;renderSteps()}
+function gxDelStep(si){if(!confirm('Hapus langkah ini?'))return;GX.steps.splice(si,1);GX.open=null;renderSteps()}
+
+/* gambar & pengunggahan */
+const showGxImg=()=>{$('gx_img').innerHTML=GXS.terpandu.problemImage?`<img class="thumb" src="${esc(GXS.terpandu.problemImage)}">`:''};
+const gxRmImg=()=>{GXS.terpandu.problemImage='';showGxImg()};
+$('gx_file').onchange=async e=>{const f=e.target.files[0];if(!f)return;say('Mengunggah...');
+ try{const j=await uploadFile(f);if(j.kind!=='image')throw new Error('Pilih file gambar (png/jpg/gif/webp).');GXS.terpandu.problemImage=j.url;showGxImg();say('Terunggah \u2713')}catch(err){fail(err);e.target.value=''}};
+$('gx_tools').innerHTML=snipBtns('gx_text');
+const showIxImgs=()=>{$('ix_img').innerHTML=GXS.isian.problemImage?`<img class="thumb" src="${esc(GXS.isian.problemImage)}">`:'';$('ix_expimg').innerHTML=GXS.isian.expImage?`<img class="thumb" src="${esc(GXS.isian.expImage)}">`:''};
+const ixRmImg=(f,el)=>{GXS.isian[f]='';showIxImgs()};
+[['ix_file','problemImage'],['ix_expfile','expImage']].forEach(([id,f])=>$(id).onchange=async e=>{const file=e.target.files[0];if(!file)return;say('Mengunggah...');
+ try{const j=await uploadFile(file);if(j.kind!=='image')throw new Error('Pilih file gambar (png/jpg/gif/webp).');GXS.isian[f]=j.url;showIxImgs();say('Terunggah \u2713')}catch(err){fail(err);e.target.value=''}});
+$('ix_tools').innerHTML=snipBtns('ix_text');$('ix_exptools').innerHTML=snipBtns('ix_exp');
+
+/* ---- Latihan Terpandu ---- */
+const isTerp=g=>(g.kind||'terpandu')!=='isian';
+function renderGuidedBanner(){const m=D.guidedMissing?'<div class="banner">Tabel latihan terpandu belum ada di database. Jalankan migration-7.sql (lalu migration-8.sql) di Supabase, lalu muat ulang halaman ini.</div>':'';$('guidedbanner').innerHTML=m;$('isianbanner').innerHTML=m}
+function renderGuidedList(){let h='';
+ ['matematika','bahasa-indonesia'].forEach(sub=>{h+=`<div class="grp">${esc(SUBJ[sub])}</div>`;
+  h+=(D.guided||[]).filter(g=>g.subject===sub&&isTerp(g)).sort(byPos).map(g=>`<div class="item ${curGuided&&curGuided.id===g.id?'on':''}" onclick="pickGuided('${g.id}')"><b>${g.position||'-'}. ${esc(g.title)}</b>${g.published?'':'<span class="tag warn">Draf</span>'}<br><small>${(g.steps||[]).length} langkah</small></div>`).join('')||'<p class="hint">Belum ada latihan.</p>'});
+ $('guidedlist').innerHTML=h}
+function fillGuidedRefs(indId){const sub=$('gx_subject').value,keep=indId===undefined?$('gx_ind').value:indId;
+ $('gx_ind').innerHTML='<option value="">(tidak terkait indikator)</option>'+subjInds(sub).map(i=>`<option value="${i.id}">${esc(i.name)}</option>`).join('');
+ if(keep&&D.indicators.some(i=>i.id===keep&&i.subject===sub))$('gx_ind').value=keep}
+$('gx_subject').onchange=()=>fillGuidedRefs();
+function fillGuided(g){curGuided=g.id?g:null;$('gx_subject').value=g.subject||'matematika';fillGuidedRefs(g.indicatorId||'');
+ $('gx_title').value=g.title||'';$('gx_pos').value=g.position||'';$('gx_pub').checked=!!g.published;$('gx_text').value=g.problemText||'';
+ GXS.terpandu={kind:'terpandu',steps:JSON.parse(JSON.stringify(g.steps||[])),problemImage:g.problemImage||'',expImage:'',open:null};GX=GXS.terpandu;gxN=100;
+ showGxImg();renderSteps();pv('gx_text');renderGuidedList();say('')}
+const blankGuided=()=>fillGuided({subject:$('gx_subject').value||'matematika',title:'',published:false,steps:[{instruction:'',expr:[],hint:'',okMsg:''}]});
+const pickGuided=id=>{show('terpandu');fillGuided(D.guided.find(g=>g.id===id))};
+const newGuided=()=>{show('terpandu');blankGuided()};
+async function saveGuided(){
+ const body={kind:'terpandu',subject:$('gx_subject').value,title:$('gx_title').value,indicatorId:$('gx_ind').value,position:$('gx_pos').value,published:$('gx_pub').checked,
+  problemText:$('gx_text').value,problemImage:GXS.terpandu.problemImage,steps:JSON.parse(JSON.stringify(GXS.terpandu.steps))};
+ if(!body.title.trim())return fail(new Error('Judul latihan wajib diisi.'));
+ if(!body.steps.length)return fail(new Error('Tambahkan minimal satu langkah.'));
+ say('Menyimpan...');
+ try{const j=await send(curGuided?'PUT':'POST',curGuided?'/api/admin/guided/'+curGuided.id:'/api/admin/guided',body);
+  await load();fillGuided(D.guided.find(x=>x.id===j.id)||j);say('Tersimpan \u2713');alert('Latihan berhasil disimpan.')}catch(e){fail(e)}}
+async function delGuided(){if(!curGuided||!confirm('Hapus latihan ini? Riwayat hasil siswa untuk latihan ini ikut terhapus.'))return;
+ try{await send('DELETE','/api/admin/guided/'+curGuided.id);await load();blankGuided()}catch(e){fail(e)}}
+
+/* ---- Soal Isian ---- */
+function renderIsianList(){let h='';
+ ['matematika','bahasa-indonesia'].forEach(sub=>{h+=`<div class="grp">${esc(SUBJ[sub])}</div>`;
+  h+=(D.guided||[]).filter(g=>g.subject===sub&&!isTerp(g)).sort(byPos).map(g=>`<div class="item ${curIsian&&curIsian.id===g.id?'on':''}" onclick="pickIsian('${g.id}')"><b>${g.position||'-'}. ${esc(g.title)}</b>${g.published?'':'<span class="tag warn">Draf</span>'}<br><small>${esc((g.problemText||'').slice(0,60))}</small></div>`).join('')||'<p class="hint">Belum ada soal isian.</p>'});
+ $('isianlist').innerHTML=h}
+function fillIsianRefs(indId){const sub=$('ix_subject').value,keep=indId===undefined?$('ix_ind').value:indId;
+ $('ix_ind').innerHTML='<option value="">(tidak terkait indikator)</option>'+subjInds(sub).map(i=>`<option value="${i.id}">${esc(i.name)}</option>`).join('');
+ if(keep&&D.indicators.some(i=>i.id===keep&&i.subject===sub))$('ix_ind').value=keep}
+$('ix_subject').onchange=()=>fillIsianRefs();
+function fillIsian(g){curIsian=g.id?g:null;$('ix_subject').value=g.subject||'matematika';fillIsianRefs(g.indicatorId||'');
+ $('ix_title').value=g.title||'';$('ix_pos').value=g.position||'';$('ix_pub').checked=!!g.published;$('ix_text').value=g.problemText||'';
+ $('ix_att').value=g.maxAttempts||2;$('ix_exp').value=g.explanation||'';
+ GXS.isian={kind:'isian',steps:g.steps&&g.steps.length?JSON.parse(JSON.stringify(g.steps)):[{instruction:'',expr:[],hint:'',okMsg:''}],problemImage:g.problemImage||'',expImage:g.explanationImage||'',open:null};
+ GX=GXS.isian;gxN=100;showIxImgs();renderSteps();pv('ix_text');pv('ix_exp');renderIsianList();say('')}
+const blankIsian=()=>fillIsian({subject:$('ix_subject').value||'matematika',title:'',published:false,maxAttempts:2});
+const pickIsian=id=>{show('isian');fillIsian(D.guided.find(g=>g.id===id))};
+const newIsian=()=>{show('isian');blankIsian()};
+async function saveIsian(){
+ GX=GXS.isian;
+ const body={kind:'isian',subject:$('ix_subject').value,title:$('ix_title').value,indicatorId:$('ix_ind').value,position:$('ix_pos').value,published:$('ix_pub').checked,
+  problemText:$('ix_text').value,problemImage:GXS.isian.problemImage,steps:JSON.parse(JSON.stringify(GXS.isian.steps)),
+  explanation:$('ix_exp').value,explanationImage:GXS.isian.expImage,maxAttempts:$('ix_att').value};
+ if(!body.title.trim())return fail(new Error('Judul wajib diisi.'));
+ if(!body.problemText.trim()&&!body.problemImage)return fail(new Error('Isi soalnya dulu (teks atau gambar).'));
+ say('Menyimpan...');
+ try{const j=await send(curIsian?'PUT':'POST',curIsian?'/api/admin/guided/'+curIsian.id:'/api/admin/guided',body);
+  await load();fillIsian(D.guided.find(x=>x.id===j.id)||j);say('Tersimpan \u2713');alert('Soal isian berhasil disimpan.')}catch(e){fail(e)}}
+async function delIsian(){if(!curIsian||!confirm('Hapus soal isian ini? Riwayat hasil siswa untuk soal ini ikut terhapus.'))return;
+ try{await send('DELETE','/api/admin/guided/'+curIsian.id);await load();blankIsian()}catch(e){fail(e)}}
+
+/* ---------- tryout ---------- */
+let curTryout=null,TX={ids:[],sessions:[]};
+const qById=id=>D.questions.find(q=>q.id===id),setOf=q=>D.sets.find(s=>s.id===q.setId);
+const STATLB={submitted:'Selesai',expired:'Waktu habis',in_progress:'Berjalan'};
+const txLocked=()=>!!(curTryout&&curTryout.sessionCount>0);
+function renderTryoutBanner(){$('tryoutbanner').innerHTML=D.tryoutsMissing?'<div class="banner">Tabel tryout belum ada di database. Jalankan migration-9.sql di Supabase (SQL Editor), lalu muat ulang halaman ini.</div>':''}
+function renderTryoutList(){let h='';
+ ['matematika','bahasa-indonesia'].forEach(sub=>{h+=`<div class="grp">${esc(SUBJ[sub])}</div>`;
+  h+=(D.tryouts||[]).filter(x=>x.subject===sub).sort(byPos).map(x=>`<div class="item ${curTryout&&curTryout.id===x.id?'on':''}" onclick="pickTryout('${x.id}')"><b>${x.position||'-'}. ${esc(x.title)}</b>${x.published?'':'<span class="tag warn">Draf</span>'}${x.sessionCount?`<span class="tag">${x.sessionCount} siswa</span>`:''}<br><small>${x.questionIds.length} soal · ${x.durationMinutes} menit</small></div>`).join('')||'<p class="hint">Belum ada tryout.</p>'});
+ $('tryoutlist').innerHTML=h}
+function txRenderPick(){
+ const sub=$('tx_subject').value,lock=txLocked();let h='';
+ subjSets(sub).forEach(s=>{const qs=D.questions.filter(q=>q.setId===s.id).sort(byPos);
+  h+=`<div class="grp">${esc(s.title)} (${qs.length})${s.access==='premium'?'<span class="tag gold">Premium</span>':''}${lock?'':`<button class="small" onclick="txAddSet('${s.id}')">Tambah semua</button>`}</div>`;
+  h+=qs.map(q=>`<label class="pickrow"><input type="checkbox" ${TX.ids.includes(q.id)?'checked':''} ${lock?'disabled':''} onchange="txToggle('${q.id}',this.checked)"><span><b>${q.position||'-'}.</b> ${esc((q.text||'').slice(0,80))} <span class="tag">${TL[q.type||'pg']}</span>${q.indicator?'':'<span class="tag warn">tanpa indikator</span>'}${q.access==='premium'?'<span class="tag gold">Premium</span>':''}</span></label>`).join('')});
+ $('tx_pick').innerHTML=h||'<p class="hint">Belum ada soal untuk mata pelajaran ini. Buat soal di menu Soal Latihan TKA dulu.</p>'}
+function txRenderSel(){
+ const lock=txLocked();
+ $('tx_count').textContent=`(${TX.ids.length} soal)`;
+ $('tx_sel').innerHTML=TX.ids.map((id,i)=>{const q=qById(id);return `<div class="selrow"><b>${i+1}.</b><span class="tx">${esc(q?(q.text||'').slice(0,90):'(soal sudah dihapus)')}</span>${lock?'':`<button class="small" title="Naikkan" onclick="txMove(${i},-1)">${ic('up',15)}</button><button class="small" title="Turunkan" onclick="txMove(${i},1)">${ic('down',15)}</button><button class="small del" title="Keluarkan" onclick="txDel(${i})">${ic('x',15)}</button>`}</div>`}).join('')||'<p class="hint">Belum ada soal terpilih.</p>';
+ const cov={};let prem=0;TX.ids.forEach(id=>{const q=qById(id);if(!q)return;const k=q.indicator||'(tanpa indikator)';cov[k]=(cov[k]||0)+1;const s=setOf(q);if(q.access==='premium'||(s&&s.access==='premium'))prem++});
+ $('tx_cover').innerHTML=TX.ids.length?'Cakupan indikator: '+Object.entries(cov).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${esc(k)} (${n})`).join(' · '):'';
+ $('tx_warn').innerHTML=prem?`<div class="note">${prem} soal terpilih berstatus Premium. Tryout terbuka untuk semua pengguna yang login, jadi soal dan pembahasan itu akan terlihat oleh mereka.</div>`:'';
+ $('tx_lock').innerHTML=lock?`<div class="note">Tryout ini sudah dikerjakan ${curTryout.sessionCount} siswa, jadi daftar soal dan mata pelajarannya dikunci. Judul, durasi (untuk siswa baru), urutan, dan penerbitan masih bisa diubah.</div>`:''}
+function txToggle(id,on){const i=TX.ids.indexOf(id);if(on&&i<0)TX.ids.push(id);if(!on&&i>=0)TX.ids.splice(i,1);txRenderSel()}
+function txAddSet(setId){D.questions.filter(q=>q.setId===setId).sort(byPos).forEach(q=>{if(!TX.ids.includes(q.id))TX.ids.push(q.id)});txRenderPick();txRenderSel()}
+function txMove(i,d){const j=i+d;if(j<0||j>=TX.ids.length)return;[TX.ids[i],TX.ids[j]]=[TX.ids[j],TX.ids[i]];txRenderSel()}
+function txDel(i){TX.ids.splice(i,1);txRenderPick();txRenderSel()}
+function txSubjectChanged(){if(TX.ids.length&&!confirm('Mengganti mata pelajaran mengosongkan soal terpilih. Lanjutkan?')){$('tx_subject').value=curTryout?curTryout.subject:$('tx_subject').value;return}TX.ids=[];txRenderPick();txRenderSel()}
+function fillTryout(x){curTryout=x.id?x:null;$('tx_subject').value=x.subject||'matematika';$('tx_title').value=x.title||'';$('tx_dur').value=x.durationMinutes||60;$('tx_pos').value=x.position||'';$('tx_pub').checked=!!x.published;
+ TX={ids:[...(x.questionIds||[])],sessions:[]};txRenderPick();txRenderSel();renderTryoutList();say('');if(curTryout)txLoadSessions();else $('tx_sessions').innerHTML='<p class="hint">Simpan tryout dulu untuk melihat hasil siswa.</p>'}
+const blankTryout=()=>fillTryout({subject:$('tx_subject').value||'matematika',title:'',durationMinutes:60,published:false,questionIds:[]});
+const pickTryout=id=>{show('tryout');fillTryout(D.tryouts.find(x=>x.id===id))};
+const newTryout=()=>{show('tryout');blankTryout()};
+async function saveTryout(){
+ const body={subject:$('tx_subject').value,title:$('tx_title').value,durationMinutes:$('tx_dur').value,position:$('tx_pos').value,published:$('tx_pub').checked,questionIds:TX.ids};
+ if(!body.title.trim())return fail(new Error('Judul tryout wajib diisi.'));
+ if(!TX.ids.length)return fail(new Error('Pilih minimal satu soal.'));
+ say('Menyimpan...');
+ try{const j=await send(curTryout?'PUT':'POST',curTryout?'/api/admin/tryouts/'+curTryout.id:'/api/admin/tryouts',body);
+  await load();fillTryout(D.tryouts.find(x=>x.id===j.id)||j);say('Tersimpan \u2713');alert('Tryout berhasil disimpan.')}catch(e){fail(e)}}
+async function delTryout(){if(!curTryout||!confirm(`Hapus tryout ini? Hasil ${curTryout.sessionCount} siswa ikut terhapus.`))return;
+ try{await send('DELETE','/api/admin/tryouts/'+curTryout.id);await load();blankTryout()}catch(e){fail(e)}}
+const fmtDt=s=>s?new Date(s).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'-';
+async function txLoadSessions(){
+ try{const r=await api('/api/admin/tryouts/'+curTryout.id+'/sessions',{headers:hdr()});TX.sessions=r;
+  $('tx_sessions').innerHTML=r.length?r.map(s=>`<div class="sessrow"><span class="who">${esc(s.userLabel||'Siswa')}</span><span class="tag ${s.status==='in_progress'?'gold':''}">${STATLB[s.status]||s.status}</span><span>${s.score==null?'-':'Skor '+s.score+' ('+s.correct+'/'+s.total+')'}</span><small class="hint">mulai ${fmtDt(s.startedAt)}</small><button class="small" onclick="txReopen('${s.id}')">Buka ulang</button><button class="small del" onclick="txDelSession('${s.id}')">Hapus</button></div>`).join('')
+   +'<p class="hint">Buka ulang: untuk gangguan teknis. Siswa melanjutkan dengan jawaban yang sudah tersimpan dan tambahan waktu. Hapus: siswa mengerjakan dari awal.</p>':'<p class="hint">Belum ada siswa yang mengerjakan.</p>'}
+ catch(e){$('tx_sessions').innerHTML='<p class="hint">'+esc(e.message)+'</p>'}}
+async function txReopen(id){const m=prompt('Tambah waktu berapa menit untuk siswa ini?','15');if(m===null)return;
+ try{await send('POST','/api/admin/tryout-sessions/'+id+'/reopen',{minutes:Number(m)||15});say('Sesi dibuka ulang \u2713');await txLoadSessions()}catch(e){fail(e)}}
+async function txDelSession(id){if(!confirm('Hapus hasil siswa ini? Siswa bisa mengerjakan tryout dari awal.'))return;
+ try{await send('DELETE','/api/admin/tryout-sessions/'+id);await load();fillTryout(D.tryouts.find(x=>x.id===curTryout.id)||curTryout)}catch(e){fail(e)}}
+
+/* ---------- mulai ---------- *//* ---------- mulai ---------- */
+fillIcons();
+show(TITLES[localStorage.page]?localStorage.page:'soal');
+load().then(ok=>{blankQ(ok&&D.sets.length?[...D.sets].sort(cmpSet)[0].id:undefined);blankLesson();blankGuided();blankIsian();blankTryout();show(TITLES[localStorage.page]?localStorage.page:'soal')});
+</script></body></html>

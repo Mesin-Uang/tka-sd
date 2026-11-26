@@ -1,0 +1,21 @@
+{
+  "name": "tka-sd-mobile",
+  "version": "1.0.0",
+  "main": "node_modules/expo/AppEntry.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios"
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@supabase/supabase-js": "^2.119.0",
+    "expo": "~58.0.0",
+    "expo-status-bar": "*",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "*",
+    "react-native-url-polyfill": "^4.0.0",
+    "react-native-webview": "*"
+  }
+}

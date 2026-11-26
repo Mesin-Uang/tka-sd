@@ -1,0 +1,2 @@
+{ "expo": { "name": "Latihan TKA SD", "slug": "latihan-tka-sd", "version": "1.0.0", "orientation": "portrait",
+  "userInterfaceStyle": "light", "ios": { "supportsTablet": true }, "android": {} } }
